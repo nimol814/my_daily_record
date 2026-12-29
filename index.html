@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Money Tracker</title>
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>My Money Tracker</h1>
+  <span id="status">Saved on this device</span>
+</header>
+
+<nav>
+  <button data-tab="dash" class="on">Dashboard</button>
+  <button data-tab="records">Records</button>
+  <button data-tab="reports">Reports</button>
+  <button data-tab="savings">Savings</button>
+  <button data-tab="settings">Settings</button>
+</nav>
+
+<main>
+  <section id="dash" class="on">
+    <div class="bar">
+      <select id="period">
+        <option value="day">Day</option>
+        <option value="month" selected>Month</option>
+        <option value="year">Year</option>
+      </select>
+      <input type="date" id="refDate">
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="panel"><h2 id="chartTitle"></h2>
+      <div class="legend"><i class="in"></i>Income <i class="out"></i>Payments</div>
+      <div id="chart"></div></div>
+    <div class="two">
+      <div class="panel"><h2>Analysis</h2><ul id="analysis"></ul></div>
+      <div class="panel"><h2>Where the money goes</h2><div id="cats"></div></div>
+    </div>
+  </section>
+
+  <section id="records">
+    <form class="panel" id="form">
+      <h2 id="formTitle">Add record</h2>
+      <div class="grid">
+        <label>Date<input type="date" id="fDate" required></label>
+        <label>Type<select id="fType">
+          <option value="income">Income (money in)</option>
+          <option value="expense">Payment (money out)</option>
+          <option value="save">Put into savings</option>
+          <option value="withdraw">Take from savings</option>
+        </select></label>
+        <label>Amount<input type="number" id="fAmount" min="0.01" step="0.01" inputmode="decimal" required></label>
+        <label>Category<input id="fCat" list="catList" maxlength="40" placeholder="Sales, Food, Rent..."></label>
+        <label class="wide">Note<input id="fNote" maxlength="200"></label>
+      </div>
+      <datalist id="catList"></datalist>
+      <button class="primary" id="saveBtn">Save</button>
+      <button type="button" id="cancelBtn" hidden>Cancel</button>
+    </form>
+    <div class="panel">
+      <div class="bar">
+        <input type="month" id="listMonth">
+        <input type="search" id="search" placeholder="Search note or category">
+      </div>
+      <div id="list"></div>
+    </div>
+  </section>
+
+  <section id="reports">
+    <div class="panel">
+      <div class="bar">
+        <select id="group">
+          <option value="day">Daily</option>
+          <option value="month" selected>Monthly</option>
+          <option value="year">Yearly</option>
+        </select>
+        <button class="primary" data-excel>Download Excel</button>
+      </div>
+      <div class="scroll" id="report"></div>
+    </div>
+  </section>
+
+  <section id="savings">
+    <div class="cards" id="saveCards"></div>
+    <div class="panel">
+      <h2>Savings goal</h2>
+      <div class="bar"><input type="number" id="goal" min="0" step="0.01" placeholder="Goal amount"><button id="goalBtn" class="primary">Set goal</button></div>
+      <div class="track"><div id="goalFill"></div></div>
+      <p id="goalText"></p>
+    </div>
+    <div class="panel"><h2>Savings history</h2><div id="saveList"></div></div>
+  </section>
+
+  <section id="settings">
+    <div class="panel">
+      <h2>Sync between phone, iPad and computer</h2>
+      <div id="noCloud">Sync is off. Follow Part 3 of the guide and fill in <code>config.js</code>.</div>
+      <form id="login" hidden>
+        <label>Email<input type="email" id="email" autocomplete="username" required></label>
+        <label>Password<input type="password" id="password" autocomplete="current-password" minlength="6" required></label>
+        <button class="primary">Log in</button>
+        <button type="button" id="signup">Create account</button>
+      </form>
+      <div id="logged" hidden>
+        <p>Logged in as <b id="who"></b></p>
+        <button id="syncBtn" class="primary">Sync now</button>
+        <button id="logout">Log out</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Currency</h2>
+      <select id="currency">
+        <option>USD</option><option>THB</option><option>KHR</option><option>VND</option>
+        <option>EUR</option><option>GBP</option><option>CNY</option><option>JPY</option>
+      </select>
+      <p>This changes the label only. It does not convert amounts.</p>
+    </div>
+    <div class="panel">
+      <h2>Excel and backup</h2>
+      <button class="primary" data-excel>Download Excel</button>
+      <button id="backup">Download backup</button>
+      <label class="file">Restore backup<input type="file" id="restore" accept=".json"></label>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
